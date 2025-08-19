@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+	
+	
+        zoom: 1.25; /* Sayfanın zoom seviyesini %125 yapar */
+  
+        }
+
+
+
+        .window {
+            background-color: white;
+            width: 700px;
+            height: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        header h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .selection {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        .selection button {
+            background-color: transparent;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #333;
+            transition: transform 0.3s ease;
+            width: 156px;
+            height: 156px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .selection button:hover {
+            transform: scale(1.1);
+        }
+
+        .postIt {
+            background-color: #e1f0f7;
+            width: 156px;
+            height: 156px;
+            position: relative;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            padding-top: 40px;
+            text-align: center;
+            color: #333;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .postIt::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            width: 110px;
+            height: 10px;
+            background-color: #ff6d87;
+            border-radius: 5px;
+        }
+
+        .postIt:hover::before {
+            background-color: #ff4c5b;
+			    background-color: #c7eaf1;  /* Pembe rengin koyu tonu */
+        }
+		
+		
+		        /* E-posta kısmı */
+        #eposta {
+            display: none;
+            background-color: #f5f5f5;
+            padding: 30px;
+            text-align: left;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        #eposta .email-header {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        #eposta input, #eposta textarea {
+            width: 100%;
+            padding: 0px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        #eposta textarea {
+            height: 200px;
+            resize: none;
+        }
+
+
+        #tebrikKart {
+            position: relative;
+            background-image: url('img/dekoratif.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 80px;
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+            color: black;
+            padding-bottom: 100px;
+            z-index: 1;
+        }
+
+        #tebrikKart::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('img/diploma.png');
+            background-size: 70px 100px;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.35;
+            z-index: -1;
+        }
+
+        #tebrikKart h2 {
+            font-size: 30px;
+            color: black;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', Times, serif;
+            z-index: 9999;
+            position: relative;
+        }
+
+        #tebrikKart .nameInput {
+            width: calc(100% - 100px);
+            height: 40px;
+            padding: 10px;
+            font-size: 22px;
+            font-family: 'Dancing Script', cursive;
+            border: none;
+            margin-bottom: 5px;
+            text-align: left;
+            background: transparent;
+            color: black;
+            outline: none;
+            display: inline-block;
+            vertical-align: middle;
+            z-index: 99999999;
+        }
+
+        #tebrikKart .nameInput::placeholder {
+            font-family: 'Dancing Script', cursive;
+            color: #aaa;
+            text-align: left;
+        }
+
+        .download-btn {
+            padding: 10px 40px;
+            background-color: #FF69B4;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            position: relative;
+            top: 150px;
+        }
+
+        .download-btn:hover {
+            background-color: #FF69B4;
+        }
+
+    
+.buttonx {
+    position: relative; /* or absolute, depending on your layout */
+    top: 23px; /* Adjust this value as needed */
+    padding: 10px 20px;
+    background-color: #FF69B4; /* Desired background color */
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.buttony {
+    position: relative; /* or absolute, depending on your layout */
+    top: 80px; /* Adjust this value as needed *
+    padding: 10px 20px;
+    background-color: #FF69B4; /* Desired background color */
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+        #mektup {
+            display: none;
+            text-align: center;
+        }
+		
+		#eposta {
+    display: none;
+    background-color: #f5f5f5;
+    padding: 30px;
+    text-align: left;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+#eposta .email-header {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#eposta input, #eposta textarea {
+    width: 100%;
+    padding: 10px; /* Adjust padding for input fields */
+    margin-bottom: 15px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#eposta textarea {
+    height: 200px;
+    resize: none;
+}
+
+#eposta .button-container {
+    text-align: center; /* Center the buttons */
+    margin-top: 20px; /* Add some space above the buttons */
+}
+
+#eposta .button {
+    display: inline-block; /* Ensure buttons are inline-block for centering */
+    padding: 10px 20px;
+    background-color: #FF69B4;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 10px; /* Space between buttons */
+    margin-top: 15%;
+}
+
+#eposta .button:hover {
+    background-color: #FF1493; /* Change color on hover */
+}
+
+
+        #mektup textarea {
+            width: 100%;
+            height: 450px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            background-image: url('img/mektup.jpg');
+            background-repeat: no-repeat, no-repeat;
+            background-size: cover;
+            resize: none;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .form button {
+            padding: 10px 20px;
+            background-color: #FF69B4;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .form button:hover {
+            background-color: #FF69B4;
+        }
+
+
+
+        .homeButton {
+            position: absolute;
+            right: 15%;
+            bottom: 5%;
+            background-color: #007BFF !important;
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+        }
+  .homeButton2 {
+            position: absolute;
+            right: 15%;
+            bottom: 15%;
+            background-color: #007BFF !important;
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+        }
+
+
+         .gonder  {
+		    position: absolute;
+            left: 78%;
+            bottom : 25% ;
+             background-color: #ccc !important; /* Beyaz arka plan */
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: default !important;
+         
+        }
+		.gonder:hover {
+    background-color: #ccc !important; /* Hover durumunda renk değişikliği yapılmaz */
+    transform: none !important; /* Hoverda herhangi bir transform efekti olmaz */
+}
+		 
+		 
+        .homeButton:hover {
+            background-color: #0056b3;
+        }
+		 .homeButton2:hover {
+            background-color: #0056b3;
+        }
+
+        .editableMessage {
+            width: calc(100% - 100px);
+            background: transparent;
+            color: black;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            padding: 10px;
+            width: 100%;
+            height: 150px;
+            margin-bottom: 20px;
+            display: inline-block;
+            vertical-align: middle;
+            border: none;
+            outline: none;
+            resize: none;
+        }
+
+        .postItRight {
+            position: absolute;
+            top: 30%;
+            right: 15%;
+            background-color: #e1f0f7;
+            width: 156px;
+            height: 156px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            padding-top: 40px;
+            text-align: center;
+            color: #333;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            padding: 20px;
+            display: none;
+        }
+
+        .postItRight::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            width: 110px;
+            height: 10px;
+            background-color: #63c4db;
+            border-radius: 5px;
+        }
+
+        .postItRight:hover {
+            transform: scale(1.1);
+        }
+
+        .postItRight3 {
+            position: absolute;
+            top: 30%;
+            right: 15%;
+            background-color: #e1f0f7;
+            width: 156px;
+            height: 156px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            padding-top: 40px;
+            text-align: center;
+            color: #333;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            padding: 20px;
+            display: none;
+        }
+
+        .postItRight3::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            width: 110px;
+            height: 10px;
+            background-color: #63c4db;
+            border-radius: 5px;
+        }
+
+        .postItRight3:hover {
+            transform: scale(1.1);
+        }
+		
+		  /* New post-it for Mektup */
+        .postItRight2 {
+            position: absolute;
+            top: 30%;
+            right: 15%;
+            background-color: #e1f0f7;
+            width: 156px;
+            height: 156px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            padding-top: 40px;
+            text-align: center;
+            color: #333;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            padding: 20px;
+            display: none; /* Hide by default */
+        }
+
+        .postItRight2::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            width: 110px;
+            height: 10px;
+            background-color: #63c4db;
+            border-radius: 5px;
+        }
+
+        .postItRight2:hover {
+            transform: scale(1.1);
+        }
+			#mektup textarea:focus { outline: none; /* Remove the focus outline */ }
+
+        @media print {
+		
+		    /* Sayfa başlıklarını ve URL'yi gizlemek için */
+
+  #eposta .button-container {
+        display: none !important;
+    }
+    
+            .download-btn
+            .homeButton
+		    .homeButton2
+			{
+                display: none !important;
+            }
+			
+			
+			 @page {
+        margin: 0;
+        size: auto;
+    }
+
+
+            .postItRight {
+                display: none !important;
+            }
+
+            body, .window, #tebrikKart, #mektup {
+                background: inherit !important;
+                background-image: inherit !important;
+            }
+
+            #tebrikKart {
+                background-image: url('diploma.png'), url('img/dekoratif.jpg') !important;
+                background-size: 100% auto !important;
+                background-position: center top, center !important;
+                background-repeat: no-repeat, no-repeat !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 120px !important;
+            }
+
+            header {
+                display: none !important;
+            }
+
+            #mektup textarea {
+                background-image: url('img/mektup.jpg') !important;
+                background-repeat: no-repeat !important;
+                background-size: cover !important;
+            }
+
+            .window {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+        }
+		
+		
+	/* 768px'den küçük ekranlar için */
+/* 768px'den küçük ekranlar için */
+@media (max-width: 768px) {
+    /* Genel düzenin küçültülmesi */
+    .window {
+        width: 80%;  /* Sayfa genişliğini %20 küçült */
+        height: auto;  /* Yüksekliği otomatik ayarlıyoruz */
+        padding: 15px;  /* İçerik alanının sağ ve sol padding'ini küçült */
+    }
+
+    /* Kartlar alt alta sıralansın */
+    .selection {
+        flex-direction: column;  /* Kartları dikey olarak yerleştir */
+        align-items: center; /* Kartlar ortalanır */
+        text-align: center; /* Kartlar ortalanır */
+    }
+
+    /* Kart genişliği %100 olacak şekilde ayarlıyoruz */
+    .selection button {
+        width: 80%;  /* Kart genişliği %80 olur, böylece daha büyük görünür */
+        height: auto; /* Yükseklik otomatik olur */
+        margin-bottom: 15px; /* Aralarına boşluk ekleriz */
+        font-size: 14px; /* Yazı boyutunu küçültüyoruz */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Gölgelendirmeyi düzenledik */
+    }
+
+    /* Kart içerikleri (post-it) */
+.postIt {
+    background-color: #e1f0f7;
+    width:60%;
+    height:100px% ;
+    position: relative;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding-top: 40px;
+    text-align: center;
+    color: #333;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+    
+    /* Ortalamayı sağlamak için flexbox kullanıyoruz */
+    display: flex;
+    flex-direction: column; /* Dikeyde hizalama */
+    justify-content: center; /* Yükseklik yönünde ortalamak */
+    align-items: center; /* Yatayda ortalamak */
+}
+
+    /* E-posta alanı */
+    #eposta input, #eposta textarea {
+        font-size: 14px; /* Yazı boyutunu küçült */
+        padding: 10px;  /* Padding'i küçült */
+    }
+
+    /* Mektup alanı */
+    #mektup textarea {
+        font-size: 14px;  /* Yazı boyutunu küçült */
+        padding: 10px;  /* Padding'i küçült */
+    }
+	
+	.gonder {
+    position: absolute;
+    left: 25%; /* Soldan %15 mesafe */
+    bottom: 5%; /* Alt taraftan %10 mesafe */
+    background-color: #ccc;
+    color: white;
+    font-size: 16px;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.gonder:hover {
+    background-color: #ccc !important;
+    transform: none !important;
+}
+
+    /* Ana sayfa butonları */
+    .homeButton {
+        font-size: 14px;  /* Buton yazı boyutunu küçült */
+        padding: 15px 10px 15px;  /* Buton padding'ini küçült */
+		margin-bottom : -10px;
+		z-index : 99999;
+    }
+	
+	  .homeButton2 {
+        font-size: 14px;  /* Buton yazı boyutunu küçült */
+        padding: 15px 10px 15px;  /* Buton padding'ini küçült */
+		margin-bottom : -10px;
+		z-index : 99999;
+    }
+	
+
+    /* Post-it yazıları */
+    .postItRight, .postItRight2, .postItRight3 {
+        font-size: 14px;  /* Yazı boyutunu küçült */
+        padding: 20px;  /* İçeriği küçült */
+    }
+
+    /* İsim yazma alanı ve mesajın sola dayalı olması */
+    #tebrikKart input, #tebrikKart textarea {
+        text-align: left; /* Sola hizalama */
+    }
+
+    /* Mesaj alanının sola dayalı olması */
+    .editableMessage {
+        text-align: left; /* Mesaj yazısı sola hizalanacak */
+    }
+
+    /* Yazdır butonunun konumu düzeltilmiş */
+    #tebrikKart .download-btn {
+        position: relative;
+        top: 20px;  /* Butonun daha yukarıda olması */
+        font-size: 14px;  /* Yazı boyutunu küçült */
+    }
+
+    /* Mektup kısmında Yazdır butonunun konumunu yukarıda ve daha küçük yapma */
+  
+
+    /* Elektronik Posta kısmındaki Gönder butonunun konumu */
+    #eposta .button {
+        position: absolute;
+        bottom: 5%; /* Butonun aşağıya kayması */
+        left: 5%; /* Soldan kaydırma */
+        font-size: 14px;  /* Butonun yazı boyutunu küçült */
+    }
+
+    /* Sola dayalı yazı */
+    #tebrikKart textarea, #eposta textarea {
+        text-align: left;  /* Metni sola hizala */
+    }
+
+    /* Elektronik Posta butonunun yerleşimi ve küçültülmesi */
+    #eposta .button-container {
+        text-align: center; /* Butonları ortala */
+        margin-top: 20px;
+
+    }
+	
+  #tebrikKart h2 {
+        text-align: left; /* Başlık sola hizalanacak */
+        margin-left: 0;  /* Sol boşluğu sıfırla */
+    }
+
+    /* İsim yazma alanı */
+    #tebrikKart .nameInput {
+        text-align: left; /* Yazı sola hizalanacak */
+        width: 100%;  /* Alanın tamamını kullanacak şekilde */
+        margin-left: 0; /* Sol margin sıfırlanır */
+    }
+
+    /* Mesaj yazma alanı */
+    .editableMessage {
+        text-align: left; /* Mesaj sola hizalanacak */
+        width: 150%;  /* Alanın tamamını kullanacak şekilde */
+        padding: 10px; /* Biraz daha padding ekleyerek görünümü güzelleştir */
+        margin-bottom: 50px; /* Üstten biraz boşluk ekleyebiliriz */
+    }
+	
+	  #tebrikKart {
+        background-size: 450px 700px;  /* Resmin tam görünmesini sağlamak için */
+    
+	
+     
+    }
+	    #tebrikKart {
+        background-image: none !important;  /* Arka planı gizler */
+    }
+
+	 #tebrikKart .download-btn {
+        display: none !important;
+    }
+
+
+
+    /* Elektronik Posta Yazdır butonunu gizle */
+    #eposta .button-container .button  {
+        display: none !important;
+    }
+    .buttonx, .buttony, postItRight, postItRight2, postItRight3 {
+        display: none !important;
+    }
+
+    /* İsim yazma alanı yazısı */
+    #tebrikKart .nameLabel {
+        text-align: left;
+        width: 100%;
+        display: block; 
+		margin-right : 250px;
+		position: absolute; /* Konumu manuel olarak ayarlamak için */
+    left: 0; /* Sol kenara dayalı olacak */
+    width: auto; /* Genişlik otomatik olarak ayarlanır */
+    }
+
+    /* Tebrik kartının içeriği sola hizalanacak */
+    #tebrikKart {
+        text-align: left; /* İçeriğin tamamını sola hizalayalım */
+    }
+
+    /* Tebrik kartı başlık ve mesaj kutusu arasındaki boşluğu ayarlıyoruz */
+    #tebrikKart .nameInput, #tebrikKart textarea {
+        margin-bottom: 15px;  /* Alt boşluk ekleyelim */
+    }
+
+    /* Yazdır butonunu sola hizalayalım */
+    .download-btn {
+        width: 100%; /* Butonu tam genişlikte yapalım */
+        font-size: 14px; /* Buton yazı boyutunu küçültelim */
+    }
+	
+	
+	#tebrikKart .homeButton {
+        display: none;  /* Geri butonunu gizle */
+    }
+
+
+
+}
+}
+
+    </style>
+</head>
+<body>
+    <div class="window">
+        <header>
+        </header>
+
+        <div class="selection">
+            <button id="tebrikKartButton">
+                <div class="postIt">Tebrik Kartı</div>
+            </button>
+            <button id="mektupButton">
+                <div class="postIt" style="background-color: #d1f0a1;">Mektup</div>
+            </button>
+            <button id="epostaButton">
+                <div class="postIt" style="background-color: #f6c6e3;">Elektronik Posta</div>
+            </button>
+        </div>
+
+        <!-- Tebrik Kartı -->
+        <div id="tebrikKart">
+            <h2>TEBRİK EDERİM</h2>
+            <div style="display: flex; align-items: center; justify-content: center;">
+                <div class="nameLabel" style="margin-right: 10px;">Sevgili;</div>
+                <input type="text" class="nameInput" placeholder="İsim Yazın" id="nameInput">
+            </div>
+            <textarea class="editableMessage" placeholder="Mesajınızı Yazın" id="messageInput"></textarea>
+       
+            <button class="download-btn" onclick="window.print()">Yazdır</button>
+        </div>
+
+        <!-- Mektup -->
+        <div id="mektup" class="form">
+            <textarea placeholder="Mektubunuzu yazın..."></textarea>
+   
+            <button class="buttonx" onclick="window.print()">Yazdır</button>
+        </div>
+
+        <!-- Elektronik Posta -->
+       <div id="eposta" class="form">
+    <div>
+        <label for="email-to">Kime:</label>
+        <input type="text" id="email-to" placeholder="E-posta adresi">
+    </div>
+    <div>
+        <label for="email-subject">Konu:</label>
+        <input type="text" id="email-subject" placeholder="E-posta konusu">
+    </div>
+    <textarea placeholder="E-posta yazın..." id="email-message"></textarea>
+    <div class="button-container">
+	 <button class="gonder" onclick="Subject()">Gönder</button>
+        
+        <button class="buttony" onclick="window.print()">Yazdır</button>
+    </div>
+</div>
+
+        <!-- Ana Sayfa Butonu -->
+        <button class="homeButton" onclick="goHome()">◀️</button>
+    </div>
+
+    <!-- New post-it on the right side (will be shown only in Tebrik Kartı) -->
+    <div class="postItRight">Arkadaşımıza ikinci sınıfı başarıyla tamamladığı için tebrik kartı yazalım</div>
+
+    <!-- New post-it for Mektup -->
+    <div class="postItRight2">Mektubunuzu yazın</div>
+
+    <!-- New post-it for Elektronik Posta -->
+    <div class="postItRight3">Arkadaşımıza güzel bir anıyı hatırlatan e-posta yazalım</div>
+
+    <script>
+        document.getElementById("tebrikKartButton").addEventListener("click", function() {
+            document.getElementById("tebrikKart").style.display = "block";
+            document.getElementById("mektup").style.display = "none";
+            document.getElementById("eposta").style.display = "none";
+            document.querySelector('.selection').style.display = "none";
+            document.querySelector('.homeButton').style.display = "inline-block";
+            document.querySelector('.postItRight').style.display = "block";
+            document.querySelector('.postItRight2').style.display = "none";
+            document.querySelector('.postItRight3').style.display = "none";
+        });
+
+        document.getElementById("mektupButton").addEventListener("click", function() {
+            document.getElementById("tebrikKart").style.display = "none";
+            document.getElementById("mektup").style.display = "block";
+            document.getElementById("eposta").style.display = "none";
+            document.querySelector('.selection').style.display = "none";
+            document.querySelector('.homeButton').style.display = "inline-block";
+            document.querySelector('.postItRight').style.display = "none";
+            document.querySelector('.postItRight2').style.display = "block";  // Show post-it for mektup
+            document.querySelector('.postItRight3').style.display = "none";
+        });
+
+        document.getElementById("epostaButton").addEventListener("click", function() {
+            document.getElementById("tebrikKart").style.display = "none";
+            document.getElementById("mektup").style.display = "none";
+            document.getElementById("eposta").style.display = "block";
+            document.querySelector('.selection').style.display = "none";
+            document.querySelector('.homeButton').style.display = "inline-block";
+            document.querySelector('.postItRight').style.display = "none";
+            document.querySelector('.postItRight2').style.display = "none";
+            document.querySelector('.postItRight3').style.display = "block";
+        });
+
+        function goHome() {
+            document.getElementById("tebrikKart").style.display = "none";
+            document.getElementById("mektup").style.display = "none";
+            document.getElementById("eposta").style.display = "none";
+            document.querySelector('.selection').style.display = "flex";
+            document.querySelector('.homeButton').style.display = "none";
+            document.querySelector('.postItRight').style.display = "none";
+            document.querySelector('.postItRight2').style.display = "none";
+            document.querySelector('.postItRight3').style.display = "none";
+        }
+
+        function downloadText() {
+            var name = document.querySelector('.nameInput').value;
+            var message = document.querySelector('.editableMessage').value;
+            var content = 'Tebrik Kartı\n\nSevgili ' + name + ',\n' + message;
+            
+            var blob = new Blob([content], {type: 'text/plain'});
+            var link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'tebrik_karti.txt';
+            link.click();
+        }
+
+        function downloadEmail() {
+            var to = document.getElementById('email-to').value;
+            var subject = document.getElementById('email-subject').value;
+            var message = document.getElementById('email-message').value;
+            var content = `E-posta\n\nKime: ${to}\nKonu: ${subject}\nMesaj: ${message}`;
+            
+            var blob = new Blob([content], {type: 'text/plain'});
+            var link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'email.txt';
+            link.click();
+        }
+    </script>
+
+</body>
+</html>
